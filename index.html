@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ถึงลีโอ 💗</title>
+<style>
+body {
+  background: #ffeaf2;
+  font-family: sans-serif;
+  text-align: center;
+  color: #a34469;
+  padding: 30px 15px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 420px;
+  margin: auto;
+}
+button {
+  border: 0;
+  border-radius: 20px;
+  padding: 13px 18px;
+  margin: 7px;
+  background: #ffb6ce;
+  color: #7c3450;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>ถึงลีโอ 💌</h1>
+<h3>อ้วนนนน เค้ามีอะไรจะบอก 🥺</h3>
+
+<p>
+เค้าขอโทษนะอ้วน ที่เค้าลงสตอรี่เศร้า ๆ
+ทั้งที่เราไม่ได้ทะเลาะกันเลย
+เค้าไม่ได้ตั้งใจทำให้อ้วนคิดมากนะ
+ต่อไปเค้าจะระวังความรู้สึกอ้วนให้มากขึ้น 💗
+</p>
+
+<h3>หายงอนเค้าได้ยังงับ 🥺</h3>
+
+<button onclick="reply(1)">ให้อภัยแล้ว 💗</button>
+<button onclick="reply(2)">ยังไม่หายงอน 😾</button>
+<button onclick="reply(3)">ไม่ให้อภัยหรอก 🤣</button>
+
+<p id="answer"></p>
+
+<hr>
+<h3>🎵 เพลงง้อจากเค้า</h3>
+<button onclick="playSong()">กดตรงนี้เพื่อฟังเพลงง้อ 💗</button>
+
+<div id="music" style="display:none">
+<iframe
+width="100%"
+height="200"
+src="https://www.youtube.com/embed/py4E_tlNMQ8?autoplay=1"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+
+<p>เค้ารักอ้วนนะ 💕</p>
+</div>
+
+<script>
+let forgiveCount = 0;
+
+function reply(n) {
+ const answer = document.getElementById("answer");
+
+ if (n === 1) {
+  answer.innerText = "เย้ ๆ ขอบคุณนะ เค้ารักอ้วนที่สุดเลย 💗";
+ } else if (n === 2) {
+  answer.innerText = "งื้อออ เค้าขออ้อนอีกนิดได้มั้ย 🥺";
+ } else {
+  const messages = [
+   "งื้ออ ขออีกโอกาสได้มั้ย 🥺",
+   "เค้าขอโทษจริง ๆ นะอ้วน 💗",
+   "เค้าจะระวังความรู้สึกอ้วนให้มากขึ้น",
+   "ยังไม่หายงอนอีกเหรออ้วน 😂",
+   "เค้ารอวันที่อ้วนพร้อมให้อภัยนะ 💕"
+  ];
+  answer.innerText = messages[forgiveCount % messages.length];
+  forgiveCount++;
+ }
+}
+
+function playSong() {
+ document.getElementById("music").style.display = "block";
+}
+</script>
+</body>
+</html>
